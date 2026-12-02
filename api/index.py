@@ -11,7 +11,7 @@ app.add_middleware(
 )
 
 @app.get("/")
-@app.get("/api")
+@app.get("/{path:path}")
 async def tts(text: str = "", voice: str = "zh-HK-HiuMaanNeural", rate: str = "-10%"):
     if not text.strip():
         return Response(content="Missing text", status_code=400)
